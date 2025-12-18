@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Deva </title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+/* ================= BODY ================= */
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#e6ccff,#f5e9ff);
+  font-family:Poppins,Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  overflow-y:auto;
+  padding:20px 0;
+}
+
+/* ================= CONFETTI ================= */
+#confetti-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 6s linear infinite;
+}
+@keyframes fall{
+  from{top:-10px;opacity:1}
+  to{top:110vh;opacity:0}
+}
+
+/* ================= CARD ================= */
+.card{
+  background:#fff;
+  width:92%;
+  max-width:360px;
+  border-radius:25px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  display:none;
+  position:relative;
+  z-index:2;
+  margin-bottom:40px;
+  animation:pageIn .6s ease;
+}
+.card.active{display:block}
+
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h2,h3{margin:6px 0}
+p{font-size:14px;line-height:1.5}
+
+/* ================= BUTTON ================= */
+button{
+  margin-top:20px;
+  padding:10px 26px;
+  border:none;
+  border-radius:20px;
+  background:#9d4edd;
+  color:white;
+  font-size:14px;
+  animation:bounceIn .8s;
+}
+@keyframes bounceIn{
+  0%{transform:scale(.8)}
+  60%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* ================= FOTO ================= */
+.photo{
+  width:100%;
+  height:260px;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 0 20px rgba(157,78,221,.5);
+  margin-bottom:12px;
+  animation:zoomFade .9s ease;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+@keyframes zoomFade{
+  from{opacity:0;transform:scale(1.1)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* ================= CAKE ================= */
+.cake{
+  width:200px;
+  margin:25px auto;
+  animation:popCake .7s ease;
+}
+@keyframes popCake{
+  0%{transform:scale(0)}
+  70%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+.candle{
+  width:6px;
+  height:32px;
+  background:repeating-linear-gradient(
+    45deg,#ffd166,#ffd166 4px,#fff 4px,#fff 8px
+  );
+  margin:0 auto 8px;
+  border-radius:4px;
+  position:relative;
+}
+.flame{
+  width:12px;
+  height:16px;
+  background:radial-gradient(circle at 30% 30%, #fff, orange, red);
+  border-radius:50%;
+  position:absolute;
+  top:-15px;
+  left:-3px;
+  animation:flicker .8s infinite;
+}
+@keyframes flicker{
+  50%{transform:scale(1.2)}
+}
+
+.tier{
+  margin:0 auto;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 8px 16px rgba(0,0,0,.15);
+  position:relative;
+}
+.tier::before{
+  content:"";
+  position:absolute;
+  top:0;
+  width:100%;
+  height:20px;
+  background:rgba(255,255,255,.6);
+}
+.tier.top{
+  width:110px;height:55px;
+  background:linear-gradient(#e0aaff,#c77dff);
+}
+.tier.middle{
+  width:150px;height:65px;
+  background:linear-gradient(#cdb4ff,#9d4edd);
+  margin-top:-12px;
+}
+.tier.bottom{
+  width:190px;height:80px;
+  background:linear-gradient(#b8e0ff,#74c0fc);
+  margin-top:-12px;
+}
+.cake-base{
+  width:200px;height:14px;
+  background:#ddd;
+  border-radius:50%;
+  margin:8px auto 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="confetti-bg"></div>
+
+<!-- PAGE 1 -->
+<div class="card active" id="page1">
+  <h2>Hai Dev</h2>
+  <p>Aku Ada sesuatu buat kamu…</p>
+  <button onclick="nextPage(2)">Lanjut</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="page2">
+  <h2>Sedikit lagi 🎁</h2>
+  <p>Pastikan kamu siap ya ✨</p>
+  <button onclick="nextPage(3)">KLIK</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card" id="page3">
+  <div class="photo">
+    <img src="WhatsApp Image 2025-12-16 at 23.53.52.jpeg">
+  </div>
+
+  <h2>🎉 Happy Birthday 🎉</h2>
+  <h3>Deva Riskia Ningsi </h3>
+
+  <div class="cake">
+    <div class="candle"><div class="flame"></div></div>
+    <div class="tier top"></div>
+    <div class="tier middle"></div>
+    <div class="tier bottom"></div>
+    <div class="cake-base"></div>
+  </div>
+
+    <p>
+      Selamat ulang tahun yaa<br><br>
+
+      Mungkin sekarang kita ga lagi saling nyapa,<br>
+      tapi aku selalu doain kamu yang terbaik,semoga kewujud semua cita cita kamu lagi.<br><br>
+
+      Makasi untuk kenangan,<br>
+      untuk tawa, sama pelajaran.<br>
+      Semoga ke depan hidup kamu<br>
+      lebih tenang dan penuh senyum.<br><br>
+      Dan aku harap kamu mau ketemu aku buat terakhir kalinya, Semoga kamu selalu bahagia 
+      dan ga ada drama nangis nangis lagi kya pas sama aku. <br><br>
+      Aku cuma bisa buat ini buat sekarang, semoga kamu seneng.
+    </p>
+
+</div>
+
+<audio id="music" loop>
+  <source src="musik.mp3">
+</audio>
+
+<script>
+const music=document.getElementById("music");
+let currentPage=1;
+
+function nextPage(n){
+  document.querySelectorAll(".card").forEach(c=>{
+    c.classList.remove("active");
+    c.style.animation="none";
+    void c.offsetWidth; // reset animation
+  });
+
+  const page=document.getElementById("page"+n);
+  page.classList.add("active");
+  currentPage=n;
+
+  if(n===3){
+    music.play().catch(()=>{});
+    setTimeout(()=>{
+      page.scrollIntoView({behavior:"smooth"});
+    },300);
+  }
+}
+
+/* SWIPE */
+let startY=0;
+document.addEventListener("touchstart",e=>{
+  startY=e.touches[0].clientY;
+});
+document.addEventListener("touchend",e=>{
+  const endY=e.changedTouches[0].clientY;
+  if(startY-endY>70 && currentPage<3) nextPage(currentPage+1);
+  if(endY-startY>70 && currentPage>1) nextPage(currentPage-1);
+});
+
+/* CONFETTI */
+const bg=document.getElementById("confetti-bg");
+for(let i=0;i<40;i++){
+  const c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.animationDelay=Math.random()*6+"s";
+  c.style.background=["#9d4edd","#c77dff","#e0aaff"][Math.floor(Math.random()*3)];
+  bg.appendChild(c);
+}
+</script>
+
+</body>
+</html>
